@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Dynamic Content Fixture</title>
+  </head>
+  <body>
+    <main>
+      <h1>Dynamic Content Fixture</h1>
+      <p id="stable">
+        Existing highlights should remain usable after nearby dynamic content
+        changes.
+      </p>
+      <button id="update" type="button">Update dynamic content</button>
+      <section id="dynamic"></section>
+    </main>
+    <script>
+      document.querySelector("#update").addEventListener("click", () => {
+        document.querySelector("#dynamic").textContent =
+          "Dynamic content updated at " + new Date().toISOString();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Web Highlighter</title>
+    <link rel="stylesheet" href="./popup.css">
+  </head>
+  <body>
+    <main class="popup">
+      <h1 class="popup__title">Web Highlighter</h1>
+      <p class="popup__status" id="auth-status">Checking sign-in status...</p>
+
+      <section class="popup__section" id="signed-out-panel">
+        <button class="popup__button" id="google-sign-in" type="button">
+          Continue with Google
+        </button>
+        <form class="popup__form" id="email-sign-in-form">
+          <label class="popup__label" for="email-input">Email</label>
+          <div class="popup__input-row">
+            <input
+              class="popup__input"
+              id="email-input"
+              name="email"
+              placeholder="you@example.com"
+              type="email"
+              required
+            >
+            <button class="popup__button" type="submit">Continue</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="popup__section" id="signed-in-panel" hidden>
+        <p class="popup__status" id="user-summary"></p>
+        <button class="popup__button" id="share-page" type="button">Share Page</button>
+        <button class="popup__button" id="open-sidebar" type="button">Open Sidebar</button>
+        <button class="popup__button" id="sign-out" type="button">Sign Out</button>
+      </section>
+
+      <section class="popup__section" id="share-panel" hidden>
+        <label class="popup__label" for="invite-link">Invite link</label>
+        <div class="popup__input-row">
+          <input class="popup__input" id="invite-link" readonly type="text">
+          <button class="popup__button" id="copy-invite-link" type="button">Copy</button>
+        </div>
+      </section>
+
+      <p class="popup__feedback" id="popup-feedback" role="status"></p>
+    </main>
+    <script type="module" src="./popup.js"></script>
+  </body>
+</html>

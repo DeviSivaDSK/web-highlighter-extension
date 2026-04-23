@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Web Highlighter",
+  "description": "Highlight text on webpages and collaborate in context.",
+  "version": "0.1.0",
+  "icons": {
+    "16": "icons/web-highlighter.png",
+    "32": "icons/web-highlighter.png",
+    "48": "icons/web-highlighter.png",
+    "128": "icons/web-highlighter.png"
+  },
+  "action": {
+    "default_title": "Web Highlighter",
+    "default_icon": {
+      "16": "icons/web-highlighter.png",
+      "32": "icons/web-highlighter.png",
+      "48": "icons/web-highlighter.png",
+      "128": "icons/web-highlighter.png"
+    }
+  },
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content/content.js"],
+      "css": ["content/content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "permissions": ["activeTab", "identity", "sidePanel", "storage", "tabs"],
+  "side_panel": {
+    "default_path": "sidebar/sidebar.html"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["shared/*.js"],
+      "matches": ["http://*/*", "https://*/*"]
+    }
+  ]
+}

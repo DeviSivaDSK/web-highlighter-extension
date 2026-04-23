@@ -1,0 +1,77 @@
+@import "../shared/theme.css";
+
+body {
+  margin: 0;
+  min-width: 280px;
+  background: var(--wh-muted-surface);
+  color: var(--wh-text);
+  font-family: var(--wh-font);
+}
+
+.popup {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+}
+
+.popup__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.popup__status {
+  margin: 0;
+  color: var(--wh-subtle-text);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.popup__section,
+.popup__form {
+  display: grid;
+  gap: 10px;
+}
+
+.popup__label {
+  color: var(--wh-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.popup__input-row {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr auto;
+}
+
+.popup__input {
+  border: 1px solid var(--wh-border);
+  border-radius: 6px;
+  color: var(--wh-text);
+  font: inherit;
+  min-width: 0;
+  padding: 8px 10px;
+}
+
+.popup__button {
+  border: 1px solid var(--wh-border);
+  border-radius: 6px;
+  background: var(--wh-surface);
+  color: var(--wh-text);
+  cursor: pointer;
+  font: inherit;
+  padding: 8px 10px;
+}
+
+.popup__button:hover {
+  background: var(--wh-accent-soft);
+}
+
+.popup__feedback {
+  min-height: 18px;
+  margin: 0;
+  color: var(--wh-error);
+  font-size: 12px;
+  line-height: 1.4;
+}

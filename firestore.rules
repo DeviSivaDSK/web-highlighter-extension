@@ -1,0 +1,65 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isPageOwner(pageId) {
+      return signedIn()
+        && exists(/databases/$(database)/documents/pages/$(pageId))
+        && get(/databases/$(database)/documents/pages/$(pageId)).data.ownerId == request.auth.uid;
+    }
+
+    function hasPageAccess(pageId) {
+      return signedIn()
+        && (
+          isPageOwner(pageId)
+          || exists(/databases/$(database)/documents/pages/$(pageId)/collaborators/$(request.auth.uid))
+        );
+    }
+
+    match /users/{userId} {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && request.auth.uid == userId;
+    }
+
+    match /pages/{pageId} {
+      allow read: if hasPageAccess(pageId);
+      allow create: if signedIn() && request.resource.data.ownerId == request.auth.uid;
+      allow update, delete: if isPageOwner(pageId);
+
+      match /collaborators/{userId} {
+        allow read: if hasPageAccess(pageId);
+        allow create, update, delete: if isPageOwner(pageId);
+      }
+
+      match /highlights/{highlightId} {
+        allow read: if hasPageAccess(pageId);
+        allow create: if hasPageAccess(pageId)
+          && request.resource.data.pageId == pageId
+          && request.resource.data.createdBy == request.auth.uid;
+        allow update: if false;
+        allow delete: if hasPageAccess(pageId)
+          && resource.data.createdBy == request.auth.uid;
+
+        match /comments/{commentId} {
+          allow read: if hasPageAccess(pageId);
+          allow create: if hasPageAccess(pageId)
+            && request.resource.data.pageId == pageId
+            && request.resource.data.highlightId == highlightId
+            && request.resource.data.authorId == request.auth.uid;
+          allow update, delete: if hasPageAccess(pageId)
+            && resource.data.authorId == request.auth.uid;
+        }
+      }
+    }
+
+    match /invites/{inviteToken} {
+      allow read: if signedIn();
+      allow create, update, delete: if signedIn()
+        && request.resource.data.createdBy == request.auth.uid;
+    }
+  }
+}

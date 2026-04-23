@@ -1,0 +1,19 @@
+{
+  "name": "collaborative-web-highlighter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Chrome extension for collaborative webpage highlighting.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "format:check": "node scripts/check-format.mjs",
+    "lint": "node scripts/lint.mjs",
+    "release:check": "node scripts/verify-release.mjs",
+    "test": "node --test",
+    "typecheck": "node scripts/typecheck.mjs",
+    "check": "npm run format:check && npm run lint && npm run typecheck"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

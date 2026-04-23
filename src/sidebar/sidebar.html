@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Web Highlighter</title>
+    <link rel="stylesheet" href="./sidebar.css">
+  </head>
+  <body>
+    <main class="sidebar">
+      <header class="sidebar__header">
+        <div class="sidebar__brand">
+          <img class="sidebar__brand-icon" src="../icons/web-highlighter.png" alt="">
+          <div class="sidebar__brand-copy">
+            <h1 class="sidebar__title">Web Highlighter</h1>
+            <p class="sidebar__brand-byline">by DeviSiva</p>
+          </div>
+        </div>
+        <div class="sidebar__header-actions">
+          <div class="sidebar__pages-control" id="pages-control">
+            <button
+              class="sidebar__pages-button"
+              id="pages-button"
+              type="button"
+              title="Choose a highlighted page"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls="pages-menu"
+            >
+              <span>Pages</span>
+            </button>
+            <section class="sidebar__dropdown" id="pages-menu" hidden>
+              <div class="sidebar__page-options" id="page-options"></div>
+              <p class="sidebar__empty" id="pages-empty">
+                No other highlighted pages yet.
+              </p>
+            </section>
+          </div>
+          <button
+            class="sidebar__icon-button"
+            id="refresh-highlights"
+            type="button"
+            aria-label="Refresh highlights"
+            title="Refresh all page highlights and reload the latest highlights"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M20 6v5h-5"></path>
+              <path d="M4 18v-5h5"></path>
+              <path d="M18 9a7 7 0 0 0-11.8-3.1L4 8"></path>
+              <path d="M6 15a7 7 0 0 0 11.8 3.1L20 16"></path>
+            </svg>
+          </button>
+          <button
+            class="sidebar__icon-button"
+            id="copy-invite-link"
+            type="button"
+            aria-label="Copy invite link"
+            title="Copy invite link"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1"></path>
+              <path d="M14 11a5 5 0 0 0-7.1 0l-2 2A5 5 0 0 0 12 20.1l1.1-1.1"></path>
+            </svg>
+          </button>
+        </div>
+        <p class="sidebar__header-page" id="page-title">Loading current page...</p>
+      </header>
+
+      <p class="sidebar__feedback" id="sidebar-feedback" role="status"></p>
+
+      <section class="sidebar__panel" aria-labelledby="highlights-heading">
+        <h2 class="sidebar__section-title" id="highlights-heading">Current Page Highlights</h2>
+        <p class="sidebar__empty" id="sidebar-empty">Loading highlights...</p>
+        <ul class="sidebar__list" id="highlight-list"></ul>
+      </section>
+
+      <section class="sidebar__panel sidebar__pages-panel" id="pages-panel" hidden>
+        <div class="sidebar__section-header">
+          <div class="sidebar__page-panel-copy">
+            <h2 class="sidebar__section-title">Other Page Highlights</h2>
+          </div>
+          <div class="sidebar__inline-actions">
+            <button
+              class="sidebar__icon-button"
+              id="close-pages-panel"
+              type="button"
+              aria-label="Close selected page"
+              title="Close selected page"
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M18 6 6 18"></path>
+                <path d="M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <p class="sidebar__empty" id="selected-page-empty">No highlights stored for this page.</p>
+        <ul class="sidebar__list" id="selected-highlight-list"></ul>
+      </section>
+    </main>
+    <script type="module" src="./sidebar.js"></script>
+  </body>
+</html>
